@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>萬鑫團購</title>
+<link rel="apple-touch-icon" href="wanxin-icon.png">
+<link rel="apple-touch-icon" sizes="512x512" href="wanxin-512.png">
+<link rel="icon" href="wanxin-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="萬鑫團購" id="apptitle">
+<meta name="theme-color" content="#e8735a">
+<script>
+// 共用圖示頁：go.html?k=團購主或買家代碼&n=主畫面名稱
+(function () {
+  var p = new URLSearchParams(location.search);
+  var k = (p.get('k') || '').trim();
+  var n = (p.get('n') || '').trim().slice(0, 20);
+  if (n) {
+    document.title = n;
+    document.getElementById('apptitle').setAttribute('content', n);
+  }
+  window.__APP_K = /^[0-9a-zA-Z]{6,}$/.test(k) ? k : '';
+})();
+</script>
+<style>html,body{margin:0;height:100%;background:#fff}iframe{border:0;width:100%;height:100%;display:block}
+.err{font:16px sans-serif;padding:40px 20px;text-align:center;color:#555}</style>
+</head><body>
+<script>
+if (window.__APP_K) {
+  var f = document.createElement('iframe');
+  f.src = 'https://script.google.com/macros/s/AKfycby7eGJF-v4jTwGJYjyXBP7UB6kD9KDY5b18rEYZGPCTBrlE7VVPzpqtObWDXHxvXtVCsQ/exec?k=' + window.__APP_K;
+  f.setAttribute('allow', 'clipboard-write');
+  document.body.appendChild(f);
+} else {
+  document.body.innerHTML = '<div class="err">這個連結不完整，請向萬鑫索取您的團購連結。</div>';
+}
+</script>
+</body></html>
